@@ -1,0 +1,48 @@
+
+{% extends "base.html" %}
+
+{% block title %}Coverage Mapping | Firewall Phalanax{% endblock %}
+
+{% block content %}
+
+<h2>OWASP WSTG Coverage Mapping</h2>
+
+<p>
+    Map vulnerability findings to relevant OWASP Web Security
+    Testing Guide categories.
+</p>
+
+<h3>Finding-to-Test Mapping</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Vulnerability</th>
+            <th>WSTG Reference</th>
+            <th>Testing Category</th>
+            <th>Mapping Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in mappings %}
+        <tr>
+            <td>{{ item.name }}</td>
+            <td>{{ item.reference }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.status }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="dashboard-section">
+    <h3>Important Note</h3>
+    <p>
+        A mapped vulnerability does not prove that a WSTG test
+        case was executed. Test execution evidence is required
+        to calculate actual testing coverage.
+    </p>
+</div>
+
+{% endblock %}

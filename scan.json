@@ -1,0 +1,12 @@
+{
+    "alerts": [
+        {
+            "name": "SQL Injection",
+            "severity": "High"
+        },
+        {
+            "name": "Cross-Site Scripting",
+            "severity": "Medium"
+        }
+    ]
+}

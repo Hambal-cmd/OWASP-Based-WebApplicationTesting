@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Access Control | Firewall Phalanax{% endblock %}
+
+{% block content %}
+
+<h2>Access Control Assessment</h2>
+
+<p>
+    Compare access behaviour across different user roles
+    to identify possible authorization weaknesses.
+</p>
+
+<h3>Session Comparison</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>User Role</th>
+            <th>Resource</th>
+            <th>Access Result</th>
+            <th>Assessment</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in comparisons %}
+        <tr>
+            <td>{{ item.role }}</td>
+            <td>{{ item.resource }}</td>
+            <td>{{ item.result }}</td>
+            <td>{{ item.assessment }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="dashboard-section">
+    <h3>Assessment Objective</h3>
+    <p>
+        Compare responses from authenticated and unauthenticated
+        sessions to identify possible IDOR and privilege-related
+        issues for manual verification.
+    </p>
+</div>
+
+<p>
+    Note: The entries displayed are illustrative prototype data,
+    not results from actual access-control testing.
+</p>
+
+{% endblock %}

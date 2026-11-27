@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Firewall Phalanax{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>FIREWALL PHALANAX</h1>
+        <p>Web Application Security Assessment Using OWASP-Based Testing</p>
+    </header>
+
+    <div class="container">
+
+        <nav>
+            <h3>MENU</h3>
+
+            <a href="/">Dashboard</a>
+            <a href="/lab">Security Lab</a>
+            <a href="/reports">Scan Reports</a>
+            <a href="/coverage">Coverage Mapping</a>
+            <a href="/access-control">Access Control</a>
+            <a href="/automation">Automation & History</a>
+            <a href="/about">About Project</a>
+        </nav>
+
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+
+    </div>
+
+</body>
+</html>

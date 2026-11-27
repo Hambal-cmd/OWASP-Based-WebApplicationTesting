@@ -1,0 +1,81 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Firewall Phalanax{% endblock %}
+
+{% block content %}
+
+<h2>Security Assessment Dashboard</h2>
+
+<p>
+    Overview of vulnerability findings and the current security assessment.
+</p>
+
+<div class="section-heading">
+    <h3>Vulnerability Summary</h3>
+    <p>Findings from the available scan data</p>
+</div>
+
+<div class="summary">
+
+    <div class="summary-card">
+        <h3>High</h3>
+        <p>{{ results.high }}</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Medium</h3>
+        <p>{{ results.medium }}</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Low</h3>
+        <p>{{ results.low }}</p>
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+    <h3>Project Improvements</h3>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h4>01. WSTG Coverage Mapping</h4>
+            <p>
+                Map scan findings to OWASP testing categories
+                and identify test cases that still need assessment.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h4>02. Access-Control Testing</h4>
+            <p>
+                Compare responses across different user roles
+                to identify possible access-control weaknesses.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h4>03. Automation & Noise Reduction</h4>
+            <p>
+                Compare scan results, identify new and fixed findings,
+                and organise repeated alerts.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h3>Assessment Status</h3>
+    <p>
+        Current stage: Initial dashboard and backend integration.
+    </p>
+    <p>
+        Data source: Sample JSON scan data. Actual OWASP ZAP
+        integration is a separate development step.
+    </p>
+</div>
+
+{% endblock %}

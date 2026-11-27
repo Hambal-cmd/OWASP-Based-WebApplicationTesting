@@ -1,0 +1,75 @@
+
+{% extends "base.html" %}
+
+{% block title %}Automation & History | Firewall Phalanax{% endblock %}
+
+{% block content %}
+
+<h2>Automation & Scan History</h2>
+
+<p>
+    Track scan executions and compare vulnerability findings
+    across different assessment runs.
+</p>
+
+<h3>Scan History</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Scan ID</th>
+            <th>Target</th>
+            <th>Scan Status</th>
+            <th>Findings</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for scan in history %}
+        <tr>
+            <td>{{ scan.id }}</td>
+            <td>{{ scan.target }}</td>
+            <td>{{ scan.status }}</td>
+            <td>{{ scan.findings }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h3>Run-to-Run Comparison</h3>
+
+<div class="summary">
+
+    <div class="summary-card">
+        <h3>New Findings</h3>
+        <p>{{ comparison.new }}</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Fixed Findings</h3>
+        <p>{{ comparison.fixed }}</p>
+    </div>
+
+    <div class="summary-card">
+        <h3>Unchanged</h3>
+        <p>{{ comparison.unchanged }}</p>
+    </div>
+
+</div>
+
+<div class="dashboard-section">
+    <h3>Noise Reduction</h3>
+    <p>
+        Repeated alerts can be identified and grouped.
+        Confirmed false positives can be recorded in a reviewed
+        suppression list.
+    </p>
+</div>
+
+<p>
+    Note: The displayed scan history and comparison counts are
+    illustrative prototype data. Automated ZAP execution and
+    actual run-to-run comparison are pending integration.
+</p>
+
+{% endblock %}

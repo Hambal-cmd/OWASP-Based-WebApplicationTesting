@@ -1,0 +1,100 @@
+
+{% extends "base.html" %}
+
+{% block title %}Security Lab | Firewall Phalanax{% endblock %}
+
+{% block content %}
+
+<h2>Security Testing Lab</h2>
+
+<p>
+    An isolated environment for assessing deliberately vulnerable
+    web applications using OWASP ZAP.
+</p>
+
+<div class="dashboard-section">
+    <h3>Lab Architecture</h3>
+
+    <div class="feature-grid">
+        <div class="feature-card">
+            <h4>Host Machine</h4>
+            <p>Runs virtual machines and maintains an isolated host-only network.</p>
+        </div>
+
+        <div class="feature-card">
+            <h4>Target Environment</h4>
+            <p>Runs a deliberately vulnerable application such as OWASP Juice Shop or DVWA.</p>
+        </div>
+
+        <div class="feature-card">
+            <h4>Tester Environment</h4>
+            <p>Runs Kali Linux, OWASP ZAP and our security assessment extension.</p>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-section">
+    <h3>Register Target Application</h3>
+
+    <form method="POST" action="/register-target">
+        <label>Application Name</label>
+        <input type="text" name="name" placeholder="My Test Application" required>
+
+        <label>Application URL</label>
+        <input type="url" name="url" placeholder="http://127.0.0.1:3000" required>
+
+        <label>
+            <input type="checkbox" name="permission" required>
+            I confirm that I own or have permission to test this application.
+        </label>
+
+        <button type="submit">Register Target</button>
+    </form>
+</div>
+
+
+<div class="dashboard-section">
+    <h3>Registered Applications</h3>
+
+    {% if targets %}
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+
+            {% for target in targets %}
+            <tr>
+                <td>{{ target["name"] }}</td>
+                <td>{{ target["url"] }}</td>
+                <td>Registered</td>
+                <td>
+                    <form method="POST"
+                          action="{{ url_for('create_scan', target_id=target['id']) }}">
+                        <button type="submit">Create Sample Scan</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p>No applications registered yet.</p>
+    {% endif %}
+</div>
+
+
+<h3>Tools and Technologies</h3>
+
+<table>
+    <tr><th>Tool</th><th>Purpose</th></tr>
+    <tr><td>OWASP ZAP</td><td>Web application security scanning</td></tr>
+    <tr><td>Python & Flask</td><td>Backend and assessment dashboard</td></tr>
+    <tr><td>Juice Shop / DVWA</td><td>Deliberately vulnerable target applications</td></tr>
+    <tr><td>Docker / Virtual Machines</td><td>Isolated lab environment</td></tr>
+</table>
+
+<p>Lab status: Environment setup and integration in progress.</p>
+
+{% endblock %}
