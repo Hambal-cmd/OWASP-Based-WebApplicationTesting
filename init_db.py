@@ -1,6 +1,8 @@
-
 import json
 from database import get_db, init_db
+from pathlib import Path
+
+SAMPLE = Path(__file__).parent / "data" /"sample_scan.json"
 
 # Create database tables
 init_db()
@@ -14,7 +16,7 @@ scan_count = cursor.fetchone()[0]
 
 if scan_count == 0:
 
-    with open("scan.json", "r") as file:
+    with open(SAMPLE, "r") as file:
         data = json.load(file)
 
     cursor.execute("""
